@@ -12,15 +12,15 @@ def host_root() -> Path:
     return Path(__file__).resolve().parents[3]
 
 
-def develop_root() -> Path:
+def project_root() -> Path:
     return host_root().parent
 
 
 def default_esp32_config() -> Path:
-    config = develop_root() / "esp32" / "config.yaml"
+    config = project_root() / "esp32" / "config.yaml"
     if config.exists():
         return config
-    return develop_root() / "esp32" / "config.example.yaml"
+    return project_root() / "esp32" / "config.example.yaml"
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -61,7 +61,7 @@ def render_secrets_h(config: dict[str, Any]) -> str:
         [
             "#pragma once",
             "",
-            "// Generated from develop/esp32/config.yaml. Do not commit this file.",
+            "// Generated from esp32/config.yaml. Do not commit this file.",
             f'#define WIFI_SSID "{c_string(ssid)}"',
             f'#define WIFI_PASSWORD "{c_string(password)}"',
             "",
@@ -77,7 +77,7 @@ def render_secrets_h(config: dict[str, Any]) -> str:
 
 def render(config_path: Path) -> Path:
     config = load_yaml(config_path)
-    target = develop_root() / "esp32" / "plant_watering_device" / "secrets.h"
+    target = project_root() / "esp32" / "plant_watering_device" / "secrets.h"
     target.write_text(render_secrets_h(config), encoding="utf-8")
     return target
 
@@ -93,8 +93,14 @@ def main(argv: list[str] | None = None) -> int:
     config_path = Path(args.config).expanduser().resolve()
     if not config_path.exists():
         print(f"Missing ESP32 config file: {config_path}", file=sys.stderr)
-        print("Create it with: cp ../esp32/config.example.yaml ../esp32/config.yaml", file=sys.stderr)
+        print("From the project root, create it with: cp esp32/config.example.yaml esp32/config.yaml", file=sys.stderr)
         return 2
+    if config_path.name == "config.example.yaml":
+        print(
+            "Warning: using esp32/config.example.yaml placeholders. "
+            "Create esp32/config.yaml for the real board before uploading.",
+            file=sys.stderr,
+        )
     try:
         target = render(config_path)
     except Exception as error:

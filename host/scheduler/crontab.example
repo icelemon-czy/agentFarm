@@ -1,1 +1,1 @@
-*/30 * * * * /Users/chansteven/LLM/agentFarm/develop/host/bin/agent_tick.sh >> /Users/chansteven/LLM/agentFarm/develop/host/data/cron.log 2>&1
+*/30 * * * * /Users/chansteven/LLM/agentFarm/host/bin/agent_tick.sh >> /Users/chansteven/LLM/agentFarm/host/data/cron.log 2>&1

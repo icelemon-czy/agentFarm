@@ -1,8 +1,8 @@
-# develop 本地养花 Agent 实施计划
+# AgentFarm 本地养花 Agent 实施计划
 
 ## Summary
 
-`develop/` 按运行端分成两块：
+`agentFarm/` 按运行端分成两块：
 
 - `host/`: 控制主机上的 Agent、Python 环境、配置、日志、Claude skill、调度脚本。
 - `esp32/`: ESP32 植物浇水设备端固件和设备配置。
@@ -27,6 +27,7 @@ ESP32 植物浇水设备端:
   esp32/config.yaml               ESP32 私密配置，不提交
   esp32/plant_watering_device/
     plant_watering_device.ino
+    secrets.example.h              Arduino 手动配置模板，可复制成 secrets.h
     secrets.h                     由 esp32/config.yaml 生成，不提交
 
 本地 MQTT 服务:
@@ -79,6 +80,7 @@ flowchart TB
 - 用户编辑 `esp32/config.yaml` 配置 WiFi、Host 局域网 IP、ESP32 device id。
 - `host/config.yaml` 的 `mqtt.device_id` 必须等于 `esp32/config.yaml` 的 `device.id`。
 - `host/bin/render_esp32_secrets.sh` 从 `esp32/config.yaml` 生成 `esp32/plant_watering_device/secrets.h`。
+- Arduino IDE 编译 `plant_watering_device.ino` 前，同目录必须存在 `secrets.h`；文件名不要写成 `secrete.h`。
 - MQTT broker 由 `host/.venv` 里的 `amqtt` 提供，不全局安装系统服务。
 - Claude CLI 不自建替代 CLI；Python 直接从 `host/config.yaml` 读取 Claude CLI 命令和参数。
 - 调度优先用用户级 `launchd`，cron 仅作为 fallback。

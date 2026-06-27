@@ -9,10 +9,10 @@
   <array>
     <string>/bin/zsh</string>
     <string>-lc</string>
-    <string>/Users/chansteven/LLM/agentFarm/develop/host/bin/agent_tick.sh >> /Users/chansteven/LLM/agentFarm/develop/host/data/launchd.log 2>&amp;1</string>
+    <string>/Users/chansteven/LLM/agentFarm/host/bin/agent_tick.sh >> /Users/chansteven/LLM/agentFarm/host/data/launchd.log 2>&amp;1</string>
   </array>
   <key>WorkingDirectory</key>
-  <string>/Users/chansteven/LLM/agentFarm/develop/host</string>
+  <string>/Users/chansteven/LLM/agentFarm/host</string>
   <key>StartInterval</key>
   <integer>1800</integer>
   <key>RunAtLoad</key>

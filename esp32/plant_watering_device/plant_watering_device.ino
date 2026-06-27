@@ -3,7 +3,31 @@
 #include <LiquidCrystal_I2C.h>
 #include <DHT.h>
 
-#include "secrets.h"
+#if defined(__has_include)
+  #if __has_include("secrets.h")
+    #include "secrets.h"
+  #else
+    #error "Missing secrets.h. Create esp32/config.yaml, then run host/bin/render_esp32_secrets.sh, or copy secrets.example.h to secrets.h and edit it."
+  #endif
+#else
+  #include "secrets.h"
+#endif
+
+#ifndef WIFI_SSID
+  #error "secrets.h must define WIFI_SSID"
+#endif
+#ifndef WIFI_PASSWORD
+  #error "secrets.h must define WIFI_PASSWORD"
+#endif
+#ifndef MQTT_HOST
+  #error "secrets.h must define MQTT_HOST"
+#endif
+#ifndef MQTT_PORT
+  #error "secrets.h must define MQTT_PORT"
+#endif
+#ifndef DEVICE_ID
+  #error "secrets.h must define DEVICE_ID"
+#endif
 
 // 业务逻辑速览：
 // - Host Agent 负责“要不要浇水”的决策。
@@ -49,7 +73,7 @@ PubSubClient client(espClient);
 DHT dht(dht11Pin, DHT11);
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-// MQTT topic contract. DEVICE_ID must match develop/host/config.yaml.
+// MQTT topic contract. DEVICE_ID must match host/config.yaml.
 String topicTelemetry = String("plant/") + DEVICE_ID + "/telemetry";
 String topicStatus = String("plant/") + DEVICE_ID + "/status";
 String topicCmd = String("plant/") + DEVICE_ID + "/cmd";

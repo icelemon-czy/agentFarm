@@ -1,11 +1,11 @@
-# AgentFarm develop
+# AgentFarm
 
-这个目录只放我们自己的实现，原厂教学例程不直接修改。
+这个仓库只放我们自己的实现，原厂教学例程不直接修改。
 
 ## 顶层结构
 
 ```text
-develop/
+agentFarm/
   README.md
   PLAN.md
   host/    运行在电脑上的 Agent
@@ -29,7 +29,7 @@ esp32/config.yaml          ESP32 私密配置，不提交
 初始化配置：
 
 ```bash
-cd /Users/chansteven/LLM/agentFarm/develop
+cd /Users/chansteven/LLM/agentFarm
 cp host/config.example.yaml host/config.yaml
 cp esp32/config.example.yaml esp32/config.yaml
 ```
@@ -43,9 +43,9 @@ cp esp32/config.example.yaml esp32/config.yaml
 生成 ESP32 Arduino 私密头文件：
 
 ```bash
-cd /Users/chansteven/LLM/agentFarm/develop/host
-./bin/setup_venv.sh
-./bin/render_esp32_secrets.sh
+cd /Users/chansteven/LLM/agentFarm
+host/bin/setup_venv.sh
+host/bin/render_esp32_secrets.sh
 ```
 
 这会写入：
@@ -53,6 +53,12 @@ cd /Users/chansteven/LLM/agentFarm/develop/host
 ```text
 esp32/plant_watering_device/secrets.h
 ```
+
+Arduino IDE 编译前必须确认：
+
+- `esp32/plant_watering_device/secrets.h` 已存在。
+- 文件名是 `secrets.h`，不是 `secrete.h`。
+- 如果你想完全手动配置，也可以把同目录的 `secrets.example.h` 复制成 `secrets.h` 后修改。
 
 ## Host
 
@@ -78,21 +84,21 @@ host/
 启动本机 MQTT broker：
 
 ```bash
-cd /Users/chansteven/LLM/agentFarm/develop/host
-PYTHONPATH=agent/src .venv/bin/python -m agent_farm.local_broker
+cd /Users/chansteven/LLM/agentFarm
+PYTHONPATH=host/agent/src host/.venv/bin/python -m agent_farm.local_broker
 ```
 
 另开一个终端测试 MQTT：
 
 ```bash
-cd /Users/chansteven/LLM/agentFarm/develop/host
-./bin/mqtt_smoke_test.sh
+cd /Users/chansteven/LLM/agentFarm
+host/bin/mqtt_smoke_test.sh
 ```
 
 跑一次 Agent dry-run：
 
 ```bash
-./bin/agent_tick.sh
+host/bin/agent_tick.sh
 ```
 
 默认 `host/config.yaml` 里 `safety.dry_run: true`，所以 Agent 只记录决策，不会真的给水泵发硬件命令。
@@ -105,6 +111,7 @@ esp32/
   config.yaml
   plant_watering_device/
     plant_watering_device.ino
+    secrets.example.h
     secrets.h
 ```
 
