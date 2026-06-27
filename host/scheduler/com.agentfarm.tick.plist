@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.agentfarm.tick</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>/Users/chansteven/LLM/agentFarm/develop/host/bin/agent_tick.sh >> /Users/chansteven/LLM/agentFarm/develop/host/data/launchd.log 2>&amp;1</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/chansteven/LLM/agentFarm/develop/host</string>
+  <key>StartInterval</key>
+  <integer>1800</integer>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

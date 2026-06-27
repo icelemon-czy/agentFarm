@@ -1,0 +1,39 @@
+# Copy this file to config.yaml and edit values for the host-side Agent.
+
+claude:
+  bin: claude
+  args: "--print"
+  timeout_seconds: 120
+
+mqtt:
+  # The host-side Python broker listens here for local Agent code.
+  host: localhost
+  port: 1883
+  keepalive_seconds: 30
+  device_id: esp32-01
+  client_id: agentfarm-host
+  qos: 1
+  timeouts:
+    retained_message_seconds: 4
+    ack_seconds: 8
+
+plant:
+  plant_id: default-pot
+  plant_name: default plant
+  species: unknown
+  notes: "Update this file with the actual plant species and pot details."
+  soil:
+    target_min_percent: 30
+    target_max_percent: 70
+  watering:
+    default_duration_ms: 1000
+
+safety:
+  dry_run: true
+  require_device_online: true
+  max_telemetry_age_seconds: 180
+  min_water_level: 2.0
+  max_pump_duration_ms: 5000
+  default_pump_duration_ms: 1000
+  min_interval_minutes: 30
+  max_daily_waterings: 4

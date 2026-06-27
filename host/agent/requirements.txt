@@ -1,0 +1,5 @@
+paho-mqtt>=2.0,<3.0
+pydantic>=2.6,<3.0
+PyYAML>=6.0,<7.0
+pytest>=8.0,<9.0
+amqtt>=0.11,<1.0
