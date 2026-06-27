@@ -5,8 +5,7 @@ host/config.yaml
 host/data/*.jsonl
 host/data/*.log
 
-esp32/config.yaml
-esp32/plant_watering_device/secrets.h
+esp32/plant_watering_device/config.h
 
 __pycache__/
 .pytest_cache/

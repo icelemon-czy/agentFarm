@@ -16,14 +16,14 @@ agentFarm/
 
 ## 配置
 
-Host 和 ESP32 分别有自己的配置文件：
+Host 使用 YAML，ESP32 使用 Arduino 原生头文件：
 
 ```text
 host/config.example.yaml   Host 配置模板
 host/config.yaml           Host 私密配置，不提交
 
-esp32/config.example.yaml  ESP32 配置模板
-esp32/config.yaml          ESP32 私密配置，不提交
+esp32/plant_watering_device/config.example.h  ESP32 配置模板
+esp32/plant_watering_device/config.h          ESP32 私密配置，不提交
 ```
 
 初始化配置：
@@ -31,34 +31,19 @@ esp32/config.yaml          ESP32 私密配置，不提交
 ```bash
 cd /Users/chansteven/LLM/agentFarm
 cp host/config.example.yaml host/config.yaml
-cp esp32/config.example.yaml esp32/config.yaml
+cp esp32/plant_watering_device/config.example.h esp32/plant_watering_device/config.h
 ```
 
 需要注意：
 
 - `host/config.yaml` 里配置 Claude CLI、Host 侧 MQTT、植物信息和安全阈值。
-- `esp32/config.yaml` 里配置 WiFi、Host 机器的局域网 IP、ESP32 device id。
-- `host/config.yaml` 的 `mqtt.device_id` 必须和 `esp32/config.yaml` 的 `device.id` 一致。
-
-生成 ESP32 Arduino 私密头文件：
-
-```bash
-cd /Users/chansteven/LLM/agentFarm
-host/bin/setup_venv.sh
-host/bin/render_esp32_secrets.sh
-```
-
-这会写入：
-
-```text
-esp32/plant_watering_device/secrets.h
-```
+- `esp32/plant_watering_device/config.h` 里配置 WiFi、Host 机器的局域网 IP、ESP32 device id。
+- `host/config.yaml` 的 `mqtt.device_id` 必须和 `config.h` 的 `DEVICE_ID` 一致。
 
 Arduino IDE 编译前必须确认：
 
-- `esp32/plant_watering_device/secrets.h` 已存在。
-- 文件名是 `secrets.h`，不是 `secrete.h`。
-- 如果你想完全手动配置，也可以把同目录的 `secrets.example.h` 复制成 `secrets.h` 后修改。
+- `esp32/plant_watering_device/config.h` 已存在。
+- 文件名是 `config.h`，和 `plant_watering_device.ino` 在同一个目录。
 
 ## Host
 
@@ -72,7 +57,6 @@ host/
     requirements.txt
   bin/
     setup_venv.sh
-    render_esp32_secrets.sh
     mqtt_smoke_test.sh
     agent_tick.sh
   data/
@@ -107,12 +91,10 @@ host/bin/agent_tick.sh
 
 ```text
 esp32/
-  config.example.yaml
-  config.yaml
   plant_watering_device/
     plant_watering_device.ino
-    secrets.example.h
-    secrets.h
+    config.example.h
+    config.h
 ```
 
 用 Arduino IDE 烧录：

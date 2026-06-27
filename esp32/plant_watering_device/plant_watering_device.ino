@@ -4,29 +4,29 @@
 #include <DHT.h>
 
 #if defined(__has_include)
-  #if __has_include("secrets.h")
-    #include "secrets.h"
+  #if __has_include("config.h")
+    #include "config.h"
   #else
-    #error "Missing secrets.h. Create esp32/config.yaml, then run host/bin/render_esp32_secrets.sh, or copy secrets.example.h to secrets.h and edit it."
+    #error "Missing config.h. Copy config.example.h to config.h in this Arduino sketch folder, then edit WiFi and MQTT values."
   #endif
 #else
-  #include "secrets.h"
+  #include "config.h"
 #endif
 
 #ifndef WIFI_SSID
-  #error "secrets.h must define WIFI_SSID"
+  #error "config.h must define WIFI_SSID"
 #endif
 #ifndef WIFI_PASSWORD
-  #error "secrets.h must define WIFI_PASSWORD"
+  #error "config.h must define WIFI_PASSWORD"
 #endif
 #ifndef MQTT_HOST
-  #error "secrets.h must define MQTT_HOST"
+  #error "config.h must define MQTT_HOST"
 #endif
 #ifndef MQTT_PORT
-  #error "secrets.h must define MQTT_PORT"
+  #error "config.h must define MQTT_PORT"
 #endif
 #ifndef DEVICE_ID
-  #error "secrets.h must define DEVICE_ID"
+  #error "config.h must define DEVICE_ID"
 #endif
 
 // 业务逻辑速览：
