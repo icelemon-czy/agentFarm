@@ -8,14 +8,21 @@ from typing import Any
 import yaml
 
 
-def project_root() -> Path:
-    env_root = os.environ.get("AGENT_FARM_ROOT")
+def host_root() -> Path:
+    env_root = os.environ.get("AGENT_FARM_HOST_ROOT") or os.environ.get("AGENT_FARM_ROOT")
     if env_root:
         return Path(env_root).expanduser().resolve()
     return Path(__file__).resolve().parents[3]
 
 
-ROOT = project_root()
+def project_root(host: Path) -> Path:
+    env_root = os.environ.get("AGENT_FARM_PROJECT_ROOT")
+    if env_root:
+        return Path(env_root).expanduser().resolve()
+    return host.parent
+
+
+ROOT = host_root()
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -69,6 +76,7 @@ class SafetySettings:
 @dataclass(frozen=True)
 class RuntimeSettings:
     root: Path
+    project_root: Path
     data_dir: Path
     mqtt: MqttSettings
     plant: dict[str, Any]
@@ -118,8 +126,9 @@ def _safety_settings(raw: dict[str, Any]) -> SafetySettings:
     )
 
 
-def load_settings(root: Path | None = None) -> RuntimeSettings:
+def load_settings(root: Path | None = None, project: Path | None = None) -> RuntimeSettings:
     actual_root = root or ROOT
+    actual_project_root = project or project_root(actual_root)
     config = load_yaml(config_path(actual_root))
 
     mqtt_raw = config.get("mqtt") or {}
@@ -132,6 +141,7 @@ def load_settings(root: Path | None = None) -> RuntimeSettings:
 
     return RuntimeSettings(
         root=actual_root,
+        project_root=actual_project_root,
         data_dir=actual_root / "data",
         mqtt=_mqtt_settings(mqtt_raw),
         plant=plant,

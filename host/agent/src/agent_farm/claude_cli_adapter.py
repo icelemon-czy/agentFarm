@@ -25,7 +25,7 @@ def call_claude(settings: RuntimeSettings, context: dict[str, Any]) -> str:
     args = [settings.claude_bin, *settings.claude_args, prompt]
     completed = subprocess.run(
         args,
-        cwd=settings.root,
+        cwd=settings.project_root,
         text=True,
         capture_output=True,
         timeout=settings.claude_timeout_seconds,
@@ -40,4 +40,4 @@ def call_claude(settings: RuntimeSettings, context: dict[str, Any]) -> str:
 
 
 def skill_path(root: Path) -> Path:
-    return root / "claude" / "skills" / "plant-watering" / "SKILL.md"
+    return root / ".claude" / "skills" / "plant-watering" / "SKILL.md"

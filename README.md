@@ -8,11 +8,12 @@
 agentFarm/
   README.md
   PLAN.md
+  .claude/skills/  Claude CLI 项目级 skills
   host/    运行在电脑上的 Agent
   esp32/   运行在 ESP32 上的植物浇水设备端
 ```
 
-`host/` 是大脑和调度层。`esp32/` 是硬件设备端，只读传感器、上报状态、执行受限命令。
+`.claude/` 是你在主项目里打开 Claude CLI 时使用的交互层。`host/` 是大脑和调度层。`esp32/` 是硬件设备端，只读传感器、上报状态、执行受限命令。
 
 ## 配置
 
@@ -60,10 +61,22 @@ host/
     mqtt_smoke_test.sh
     agent_tick.sh
   data/
-  claude/skills/
   scheduler/
   .venv/
 ```
+
+Claude 项目级 skills 位于项目根目录：
+
+```text
+.claude/skills/plant-watering/SKILL.md
+.claude/skills/plant-status/SKILL.md
+.claude/skills/plant-config-check/SKILL.md
+.claude/skills/plant-log-review/SKILL.md
+```
+
+Host Agent 调用 Claude CLI 时会从项目根目录运行，让 Claude 能发现这些项目级 skills。
+
+`plant-status`、`plant-config-check`、`plant-log-review` 是只读诊断 skills：它们可以读取日志、配置和 telemetry/status，但不发布 MQTT 命令、不改配置、不触发硬件动作。硬件动作仍然只走 Host/MQTT/ESP32 安全链路。
 
 启动本机 MQTT broker：
 

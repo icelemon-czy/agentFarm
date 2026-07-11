@@ -70,7 +70,7 @@ def _context(
             "max_daily_waterings": settings.safety.max_daily_waterings,
         },
         "recent_pump_commands": _recent_context(settings),
-        "skill_path": str(skill_path(settings.root)),
+        "skill_path": str(skill_path(settings.project_root)),
     }
 
 

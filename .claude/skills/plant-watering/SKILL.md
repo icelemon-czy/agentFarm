@@ -1,9 +1,19 @@
+---
+name: plant-watering
+description: "AgentFarm watering decision skill. Use when the Host Agent or Claude CLI needs a JSON decision for whether to water a plant based on ESP32 telemetry, device status, plant config, safety config, and recent watering history."
+---
+
 # Plant Watering Skill
 
 Use this skill when deciding whether the plant watering agent should take a watering action.
 
 You are not allowed to operate hardware directly. You only return a JSON decision. The Python
 safety gate and ESP32 firmware decide whether a hardware command is actually allowed.
+
+Do not modify `host/config.yaml`, ESP32 `config.h`, or any other configuration file. Do not
+publish MQTT commands. A `water` decision may include `duration_ms`, but the Host safety gate and
+ESP32 firmware still enforce device online status, telemetry freshness, water level, cooldown,
+daily limits, dry-run mode, and maximum pump duration.
 
 ## Input
 
